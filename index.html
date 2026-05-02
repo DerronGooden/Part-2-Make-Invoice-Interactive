@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="invoice-container">
+    <!-- HEADER -->
+    <header class="invoice-header">
+      <div class="header-overlay">
+        <h1 class="company-name">Company Name</h1>
+        <p class="company-details">Address, City, ST, ZIP Code</p>
+        <p class="company-details">Phone Number | Fax Number</p>
+      </div>
+    </header>
+
+    <!-- INVOICE INFO -->
+    <section class="invoice-info">
+      <h2 class="invoice-number">
+        Invoice # 
+        <input type="text" id="invoiceNumber" placeholder="100">
+      </h2>
+      <p class="invoice-date">
+        Date: <input type="date" id="invoiceDate">
+      </p>
+    </section>
+
+    <!-- BILLING SECTION -->
+    <section class="billing-section">
+      <div class="bill-to">
+        <h3>Bill To</h3>
+        <input type="text" placeholder="Name | Company"><br>
+        <input type="text" placeholder="Address, City, ST, ZIP Code"><br>
+        <input type="text" placeholder="Phone">
+      </div>
+      <div class="bill-for">
+        <h3>For</h3>
+        <input type="text" placeholder="Product Description">
+      </div>
+    </section>
+
+    <!-- ITEM TABLE -->
+    <section class="invoice-table">
+      <table id="invoiceTable">
+        <thead>
+          <tr>
+            <th>Item Description</th>
+            <th>Quantity</th>
+            <th>Unit Price</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="text" placeholder="Description"></td>
+            <td><input type="number" class="qty" min="0" value="0"></td>
+            <td><input type="number" class="price" min="0" step="0.01" value="0.00"></td>
+            <td class="amount">$0.00</td>
+          </tr>
+        </tbody>
+      </table>
+      <button id="addRow" class="add-row-btn">+ Add Item</button>
+    </section>
+
+    <!-- TOTALS -->
+    <section class="totals-section">
+      <div class="totals-row">
+        <span class="totals-label">Subtotal</span>
+        <span id="subtotal" class="totals-value">$0.00</span>
+      </div>
+      <div class="totals-row">
+        <span class="totals-label">Tax Rate (%)</span>
+        <input type="number" id="taxRate" class="totals-value" placeholder="0">
+      </div>
+      <div class="totals-row">
+        <span class="totals-label">Other Costs</span>
+        <input type="number" id="otherCosts" class="totals-value" placeholder="0">
+      </div>
+      <div class="totals-row total-row">
+        <span class="total-label">Total Cost</span>
+        <span id="totalCost" class="total-value">$0.00</span>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="invoice-footer">
+      <p><strong>Make all checks payable to Company Name</strong></p>
+      <p>If you have any questions concerning this invoice, contact:</p>
+      <p>Contact Name | Phone Number | Email</p>
+      <p>Thank you for your business!</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
